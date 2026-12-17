@@ -1,0 +1,14 @@
+cd api|ls|gti status!127|git status|git diff|git diff --stat|git add README.md|git diff --cached|git status
+git status|git branch|git switch main|git pull --ff-only!1|git status|git diff|git log --oneline -5
+ls|docker compose ps!1|ls -a|cd services|docker compose ps|docker compose up -d|docker compose logs|docker compose ps
+docker ps|docker logs api!1|docker ps -a|docker logs web|docker images
+cd api|ls|uv sync|uv run pytest!1|uv run pytest -x|uv run ruff check|uv run pytest
+ls|pip list|pytest!127|python -m pip install pytest|python -m pytest!1|python -m pytest -x|python -m pytest
+cd web|ls|npm ci|npm tset!1|npm test!1|npm run lint|npm test|npm run build
+ls|cd client|bun install|bun test!1|bun test --help|bun test|bun run build
+ls|cargo check!101|cargo fmt --check!1|cargo fmt|cargo check|cargo test|cargo clippy
+cd server|ls|go test ./...!1|go mod download|go test ./...|go vet ./...|go build ./...
+brew update|brew outdated|brew info jq|brew install jq!1|brew doctor|brew install jq|jq --version
+pwd|ls|ssh dev!255|ssh -G dev|ssh staging|pwd
+cd media|ls|ffprobe clip.mov|ffmpeg -i clips.mov out.mp4!1|ls|ffmpeg -i clip.mov out.mp4|ffprobe out.mp4
+kubectl config current-context|kubectl get pods|kubectl logs api!1|kubectl get deployments|kubectl logs deployment/api|kubectl get pods

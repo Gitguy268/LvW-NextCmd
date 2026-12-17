@@ -1,0 +1,12 @@
+.*
+!.gitignore
+!.github/
+__pycache__/
+*.zip
+*.cm
+*.log
+data/
+runs/
+out/
+private/
+!.github/workflows/

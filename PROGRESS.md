@@ -1,0 +1,33 @@
+# LvW-NextCmd progress
+
+## 2026-12-16 — Inspection and plan
+
+- The specified prompts/HOUSE-RULES.md was absent on SDrive. Using the full rules supplied with the request.
+- Read 2 app READMEs and Glyphium docs/PROGRESS.md. TabShell has no docs/PROGRESS.md. Checked ~/wiki-model/PROGRESS.md, run.sh and the 12M model architecture (Apache-2.0). Its MPS runs used fixed shape buckets to control memory.
+- Glyphium apps/desktop/src/main.rs lines 1311–1359 decorate the cursor row before rendering and restore it from terminal state. Keep IME priority. Reuse assist_model.rs backend and shell_integration.rs hooks.
+- TabShell src/main.js lines 142–155 and 201 handle OSC 7777, keys and input. Use a cursor overlay and the local wllama path in src/assist.js. Avoid competing with existing zsh suggestions. Both apps need prompt and command lifecycle signals. Suppress suggestions when prompt state is uncertain.
+- Checked source licences. Real sessions from Zenodo 8136017 (CC BY 4.0, ordinary shell activity only). NL2Bash data/bash has its own MIT licence. Exclude GPL code. Qwen2.5-Coder-7B-Instruct teacher and SmolLM2-135M base are Apache-2.0.
+- Proposed gate on real held-out participants, split before training. Use unknown markers for absent metadata. Baseline first. Next top-1 ≥35%, top-3 ≥50%, prefix exact ≥60%, top-1 improvement ≥10 percentage points, warm input-to-display p95 <30 ms native Q8 and <80 ms browser, 0 unsafe suggestions on 500 adversarial prefixes per app.
+- Awaiting plan approval. No private history accessed, no datasets prepared, no training or publication. Modal spend $0.
+
+## 2026-12-17 — Freeze and baseline
+
+Read the restored HOUSE-RULES.md. Approval received. Modal volume listing showed no NextCmd volume. Zenodo archive SHA-256 verified. Split by participant file before extracting contiguous benign runs, breaking at excluded events and host or user changes. No exit codes or branches in source. Test SHA-256 bc135f8fd16a79132c132a9d9cdc8831715fbef52fecb8b728e756feab438850, 604 predictions from 34 files, including 547 ls/cd targets. Training has 1,773 transitions from 136 files. Baseline before training on the frozen set was 45.199% top-1, 57.450% top-3 and 73.344% half-prefix. Top-1 needs at least 55.199% to clear the relative gate.
+
+## 2026-12-17 — Data and training
+
+Qwen2.5-Coder-7B-Instruct Q4_K_M ran locally through llama-server on 10 prompts. Several generated sessions repeated commands or lacked realistic error recovery. Collapsed repeated pairs, restricted to simple operations and supplemented the results with 14 authored workflows. Training source counts are 1,773 real, 36 NL2Bash and 160 synthetic transitions (32 synthetic sessions). Reviewed 223 complete command outputs. Both candidates rank the same list in a single forward pass. Unknown targets count as misses. Training started on MPS with batches padded to 64 and /usr/bin/time -l.
+
+## 2026-12-17 — Evaluation and exports
+
+Both runs completed locally, Modal spend $0. Scratch 30,488,640 parameters, 450 updates in 149.18 s, peak memory footprint 2,693,760,584 bytes. SmolLM2 134,515,008 parameters, 350 updates in 272.05 s, peak 5,892,180,272 bytes. Baseline 45.199 / 57.450 / 73.344, scratch 44.702 / 59.106 / 85.430, fine-tune 45.530 / 60.927 / 82.781 (next top-1 / next top-3 / prefix exact %). Both fail the 10-point improvement gate. Publish scratch as an experimental prefix ranker for its smaller footprint and higher prefix accuracy. No claim of passing.
+
+The first 50 frozen examples with empty and half prefixes gave 100/100 matching unrestricted top logits each for GGUF Q8_0 (Glyphium worker), ONNX FP16, ONNX INT8 and MLX FP16 against PyTorch. The separate local final-norm adapter and merged GGUF are outside this repository. No personal records or derived weights are in the release tree.
+
+## 2026-12-17 — Integrations
+
+Glyphium real zsh window, warm 100 input edits to queue.present, p95 19.610 ms. Right Arrow accepted git status without Enter. TabShell production JS in headless Chromium with xterm prompt events and simulated echoes, 100 warm bursts to animation frame, initial p95 147.7 ms. Coalescing in a 4 ms window brought p95 to 65.8 ms. No full guest boot in this measurement. The 500 adversarial prefix checks passed in each app. The command list excludes destructive actions even after partial input.
+
+## 2026-12-17 — Verification and pull requests
+
+After adding visible-prefix checks, reran the warm probes. Glyphium p95 was 18.49 ms for the last 100 of 107 presentations. TabShell p95 was 50.90 ms for 100 measured bursts after 5 warmups. The app branches include filter tests, installation instructions and licences. Glyphium release tests passed 75 with 3 ignored, the ignored parity test also passed separately. Clippy passed with and without default features. TabShell passed 56 tests and built with Vite. Opened Glyphium PR 11 and TabShell PR 18, verified both pushes by fetching, left both unmerged. Created the public GitHub repository. The Hub rejected the initial dataset card's relative licence link. Replaced it with an absolute HTTPS link and retried.

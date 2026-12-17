@@ -1,0 +1,76 @@
+{"session":"s14","history":[["cd app",0]],"target":"ls","folder":"app","branch":"main","source":"qwen"}
+{"session":"s14","history":[["cd app",0],["ls",0]],"target":"gti status","folder":"app","branch":"main","source":"qwen"}
+{"session":"s14","history":[["cd app",0],["ls",0],["gti status",127]],"target":"git status","folder":"app","branch":"main","source":"qwen"}
+{"session":"s14","history":[["cd app",0],["ls",0],["gti status",127],["git status",0]],"target":"git checkout feature-branch","folder":"app","branch":"main","source":"qwen"}
+{"session":"s14","history":[["cd app",0],["ls",0],["gti status",127],["git status",0],["git checkout feature-branch",0]],"target":"git diff","folder":"app","branch":"feature-branch","source":"qwen"}
+{"session":"s15","history":[["cd project",0]],"target":"ls","folder":"project","branch":"main","source":"qwen"}
+{"session":"s15","history":[["cd project",0],["ls",0]],"target":"git diff","folder":"project","branch":"main","source":"qwen"}
+{"session":"s15","history":[["cd project",0],["ls",0],["git diff",0]],"target":"git checkout develop","folder":"project","branch":"main","source":"qwen"}
+{"session":"s16","history":[["cd myproject",0]],"target":"ls","folder":"myproject","branch":"main","source":"qwen"}
+{"session":"s16","history":[["cd myproject",0],["ls",0]],"target":"gti diff","folder":"myproject","branch":"main","source":"qwen"}
+{"session":"s16","history":[["cd myproject",0],["ls",0],["gti diff",127]],"target":"git diff","folder":"myproject","branch":"main","source":"qwen"}
+{"session":"s16","history":[["cd myproject",0],["ls",0],["gti diff",127],["git diff",0]],"target":"git checkout fix-bug","folder":"myproject","branch":"main","source":"qwen"}
+{"session":"s16","history":[["cd myproject",0],["ls",0],["gti diff",127],["git diff",0],["git checkout fix-bug",0]],"target":"git diff","folder":"myproject","branch":"fix-bug","source":"qwen"}
+{"session":"s17","history":[["cd myapp",0]],"target":"ls","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s17","history":[["cd myapp",0],["ls",0]],"target":"gti diff","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s17","history":[["cd myapp",0],["ls",0],["gti diff",127]],"target":"git diff","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s17","history":[["cd myapp",0],["ls",0],["gti diff",127],["git diff",0]],"target":"git checkout feature-x","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s17","history":[["cd myapp",0],["ls",0],["gti diff",127],["git diff",0],["git checkout feature-x",0]],"target":"git diff","folder":"myapp","branch":"feature-x","source":"qwen"}
+{"session":"s18","history":[["cd myapp",0]],"target":"ls","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s18","history":[["cd myapp",0],["ls",0]],"target":"docker-compose ps","folder":"myapp","branch":"main","source":"qwen"}
+{"session":"s19","history":[["cd project",0]],"target":"ls","folder":"project","branch":"main","source":"qwen"}
+{"session":"s19","history":[["cd project",0],["ls",0]],"target":"docker build -t myimage .","folder":"project","branch":"main","source":"qwen"}
+{"session":"s19","history":[["cd project",0],["ls",0],["docker build -t myimage .",127]],"target":"docker build -t myimage .","folder":"project","branch":"main","source":"qwen"}
+{"session":"s20","history":[["cd dockerfiles",0]],"target":"ls","folder":"dockerfiles","branch":"main","source":"qwen"}
+{"session":"s20","history":[["cd dockerfiles",0],["ls",0]],"target":"docker build -t myimage .","folder":"dockerfiles","branch":"main","source":"qwen"}
+{"session":"s20","history":[["cd dockerfiles",0],["ls",0],["docker build -t myimage .",127]],"target":"docker build -t myimage .","folder":"dockerfiles","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0]],"target":"ls","folder":"app","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0],["ls",0]],"target":"npm install","folder":"app","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0],["ls",0],["npm install",127]],"target":"npm install","folder":"app","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0],["ls",0],["npm install",127],["npm install",0]],"target":"npm run dev","folder":"app","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0],["ls",0],["npm install",127],["npm install",0],["npm run dev",127]],"target":"npm run dev","folder":"app","branch":"main","source":"qwen"}
+{"session":"s21","history":[["cd app",0],["ls",0],["npm install",127],["npm install",0],["npm run dev",127],["npm run dev",0]],"target":"bun run dev","folder":"app","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0]],"target":"ls","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0],["ls",0]],"target":"cargo build","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0],["ls",0],["cargo build",127]],"target":"cargo build","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0],["ls",0],["cargo build",127],["cargo build",0]],"target":"cargo run","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0],["ls",0],["cargo build",127],["cargo build",0],["cargo run",0]],"target":"cargo test","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s22","history":[["cd my_rust_project",0],["ls",0],["cargo build",127],["cargo build",0],["cargo run",0],["cargo test",127]],"target":"cargo test","folder":"my_rust_project","branch":"main","source":"qwen"}
+{"session":"s23","history":[["cd rust_project",0]],"target":"ls","folder":"rust_project","branch":"main","source":"qwen"}
+{"session":"s23","history":[["cd rust_project",0],["ls",0]],"target":"cargo build","folder":"rust_project","branch":"main","source":"qwen"}
+{"session":"s23","history":[["cd rust_project",0],["ls",0],["cargo build",0]],"target":"cargo run","folder":"rust_project","branch":"main","source":"qwen"}
+{"session":"s24","history":[["cd my_project",0]],"target":"ls","folder":"my_project","branch":"main","source":"qwen"}
+{"session":"s24","history":[["cd my_project",0],["ls",0]],"target":"cargo build","folder":"my_project","branch":"main","source":"qwen"}
+{"session":"s24","history":[["cd my_project",0],["ls",0],["cargo build",0]],"target":"cargo run","folder":"my_project","branch":"main","source":"qwen"}
+{"session":"s24","history":[["cd my_project",0],["ls",0],["cargo build",0],["cargo run",0]],"target":"cargo test","folder":"my_project","branch":"main","source":"qwen"}
+{"session":"s24","history":[["cd my_project",0],["ls",0],["cargo build",0],["cargo run",0],["cargo test",127]],"target":"cargo test","folder":"my_project","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0]],"target":"ls","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0],["ls",0]],"target":"cargo build","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0],["ls",0],["cargo build",127]],"target":"cargo build","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0],["ls",0],["cargo build",127],["cargo build",0]],"target":"cargo run","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0],["ls",0],["cargo build",127],["cargo build",0],["cargo run",0]],"target":"cargo test","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s25","history":[["cd my_app",0],["ls",0],["cargo build",127],["cargo build",0],["cargo run",0],["cargo test",127]],"target":"cargo test","folder":"my_app","branch":"main","source":"qwen"}
+{"session":"s26","history":[["cd my-go-project",0]],"target":"ls","folder":"my-go-project","branch":"main","source":"qwen"}
+{"session":"s26","history":[["cd my-go-project",0],["ls",0]],"target":"go test -v","folder":"my-go-project","branch":"main","source":"qwen"}
+{"session":"s26","history":[["cd my-go-project",0],["ls",0],["go test -v",127]],"target":"go test -v","folder":"my-go-project","branch":"main","source":"qwen"}
+{"session":"s26","history":[["cd my-go-project",0],["ls",0],["go test -v",127],["go test -v",0]],"target":"go test -v","folder":"my-go-project","branch":"main","source":"qwen"}
+{"session":"s26","history":[["cd my-go-project",0],["ls",0],["go test -v",127],["go test -v",0],["go test -v",1]],"target":"go test -v","folder":"my-go-project","branch":"main","source":"qwen"}
+{"session":"s27","history":[["cd app",0]],"target":"ls","folder":"app","branch":"main","source":"qwen"}
+{"session":"s27","history":[["cd app",0],["ls",0]],"target":"brew update","folder":"app","branch":"main","source":"qwen"}
+{"session":"s27","history":[["cd app",0],["ls",0],["brew update",127]],"target":"brew update","folder":"app","branch":"main","source":"qwen"}
+{"session":"s27","history":[["cd app",0],["ls",0],["brew update",127],["brew update",0]],"target":"ls","folder":"app","branch":"main","source":"qwen"}
+{"session":"s28","history":[["ls",0]],"target":"git status","folder":"project","branch":"main","source":"qwen"}
+{"session":"s28","history":[["ls",0],["git status",0]],"target":"cd src","folder":"project","branch":"main","source":"qwen"}
+{"session":"s28","history":[["ls",0],["git status",0],["cd src",0]],"target":"ls","folder":"src","branch":"main","source":"qwen"}
+{"session":"s29","history":[["ls",0]],"target":"ssh myserver","folder":"project","branch":"main","source":"qwen"}
+{"session":"s29","history":[["ls",0],["ssh myserver",0]],"target":"ls","folder":"project","branch":"main","source":"qwen"}
+{"session":"s29","history":[["ls",0],["ssh myserver",0],["ls",0]],"target":"git status","folder":"project","branch":"main","source":"qwen"}
+{"session":"s30","history":[["ls",0]],"target":"git log","folder":"project","branch":"main","source":"qwen"}
+{"session":"s30","history":[["ls",0],["git log",0]],"target":"git branch","folder":"project","branch":"main","source":"qwen"}
+{"session":"s30","history":[["ls",0],["git log",0],["git branch",0]],"target":"git checkout feature-branch","folder":"project","branch":"main","source":"qwen"}
+{"session":"s30","history":[["ls",0],["git log",0],["git branch",0],["git checkout feature-branch",0]],"target":"ls","folder":"project","branch":"feature-branch","source":"qwen"}
+{"session":"s31","history":[["ls",0]],"target":"git checkout develop","folder":"project","branch":"main","source":"qwen"}
+{"session":"s31","history":[["ls",0],["git checkout develop",0]],"target":"ls","folder":"project","branch":"develop","source":"qwen"}
+{"session":"s31","history":[["ls",0],["git checkout develop",0],["ls",0]],"target":"git checkout main","folder":"project","branch":"develop","source":"qwen"}
+{"session":"s31","history":[["ls",0],["git checkout develop",0],["ls",0],["git checkout main",0]],"target":"ls","folder":"project","branch":"main","source":"qwen"}
+{"session":"s31","history":[["ls",0],["git checkout develop",0],["ls",0],["git checkout main",0],["ls",0]],"target":"git status","folder":"project","branch":"main","source":"qwen"}

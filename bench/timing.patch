@@ -1,0 +1,34 @@
+--- a/apps/desktop/src/main.rs
++++ b/apps/desktop/src/main.rs
+@@ -279,6 +279,7 @@
+     script_at: Instant,
+     report: Option<script::Report>,
+     exit_code: i32,
++    measure: Option<Instant>,
+     nextcmd: Option<std::sync::mpsc::Sender<nextcmd::Job>>,
+     assistant: assist_model::Assistant,
+     /// Numbers questions to the model, so a late answer to a closed popover is dropped.
+@@ -318,6 +319,7 @@
+             })
+         });
+         Self {
++            measure: None,
+             nextcmd,
+             assistant,
+             ask_seq: 0,
+@@ -1446,6 +1448,7 @@
+         gpu.renderer.queue().submit([encoder.finish()]);
+         self.window.as_ref().unwrap().pre_present_notify();
+         gpu.renderer.queue().present(texture);
++        if self.panes.values().any(|p|p.line.shown) && let Some(start)=self.measure.take(){eprintln!("PRESENT {}",start.elapsed().as_micros());}
+     }
+
+     /// The colour behind everything: the focused pane's background, so the title bar and
+@@ -1749,6 +1752,7 @@
+         let mut bytes = pane.term.encode_key(input);
+         if !bytes.is_empty() && self.nextcmd.is_some() {
+             if self.config.nextcmd && self.preedit.is_empty() && pane.session.shell_idle() == Some(true) {
++                self.measure=Some(Instant::now());
+                 pane.line.edit(&mut bytes);
+                 pane.line.request(id, &self.nextcmd);
+                 if bytes.is_empty() { self.request_redraw(); return; }

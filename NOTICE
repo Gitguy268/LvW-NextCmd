@@ -1,0 +1,12 @@
+LvW-NextCmd
+
+Source code and scratch weights distributed under Apache-2.0. The transformer design follows the author's Apache-2.0 wiki-model. SmolLM2-135M (HuggingFaceTB, Apache-2.0) is used for comparison. No SmolLM2 weights are bundled.
+
+The command vocabulary and dataset include the following sources.
+
+Valdemar Švábenský, Jan Vykopal, Pavel Seda and Pavel Čeleda. Dataset of shell commands used by participants of hands-on cybersecurity training. Data in Brief 38 (2021), 107398. https://doi.org/10.1016/j.dib.2021.107398
+Data version 4, https://doi.org/10.5281/zenodo.8136017, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Restricted to ordinary shell commands, identifiers removed, paths filtered, grouped as history and next command.
+
+NL2Bash data/bash, copyright 2020 NL2Bash dataset. MIT, see NL2Bash-LICENSE. Only filtered commands are used. No repository code is included.
+
+Original synthetic sessions and filtered output from Qwen2.5-Coder-7B-Instruct (Qwen team, Apache-2.0) are released under CC BY 4.0. https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF

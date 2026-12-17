@@ -1,0 +1,9 @@
+{
+  "commands.txt": "f96266ceeeb0f2bdce7a3c5df0949c471364d768569236f371d0bea085b80c59",
+  "mlx.safetensors": "30381af84d52fedc1c42ce5d9969f31fdfc28d80b75406a961afd8b50660f885",
+  "mlx_infer.py": "7d88ade8da06c1c06ef968f3cd7e8af7f0c70187bf29ec2e38478136d7b499ca",
+  "model.safetensors": "b742e7510af17ae396f1e2acb3589a9629890823d42f8dcd0c965b0b0b842323",
+  "nextcmd-fp16.onnx": "4eb199250d81888b60655a7b394e50589f97ae3d25509d1e54567570e06f45f3",
+  "nextcmd-int8.onnx": "82145951f1a2a570e380114c89cbe8efd6ccc67f70fed9a457f10a933c36a294",
+  "nextcmd.gguf": "1cb558e6bdc69c46efa39dd0aa32abcdf791c87da76ff76ffaeb4cdab44e35bd"
+}
