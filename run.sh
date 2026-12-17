@@ -25,8 +25,8 @@ case "${1:-}" in
       /usr/bin/time -l "$py" -u train.py "$model"
     done ;;
   eval) "$py" eval.py tiny smol ;;
-  export) "$py" export.py "${2:-tiny}" ;;
+  export) "$py" export.py tiny && "$py" check_release.py ;;
   private) "$py" private.py ;;
-  publish) "$py" publish.py ;;
+  publish) exec "$py" publish.py ;;
   *) echo "usage: ./run.sh freeze|data|train|eval|export|private|publish"; exit 2 ;;
 esac

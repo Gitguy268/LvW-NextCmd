@@ -31,3 +31,9 @@ Glyphium real zsh window, warm 100 input edits to queue.present, p95 19.610 ms. 
 ## 2026-12-17 — Verification and pull requests
 
 After adding visible-prefix checks, reran the warm probes. Glyphium p95 was 18.49 ms for the last 100 of 107 presentations. TabShell p95 was 50.90 ms for 100 measured bursts after 5 warmups. The app branches include filter tests, installation instructions and licences. Glyphium release tests passed 75 with 3 ignored, the ignored parity test also passed separately. Clippy passed with and without default features. TabShell passed 56 tests and built with Vite. Opened Glyphium PR 11 and TabShell PR 18, verified both pushes by fetching, left both unmerged. Created the public GitHub repository. The Hub rejected the initial dataset card's relative licence link. Replaced it with an absolute HTTPS link and retried.
+
+## 2026-12-17 — Published and verified
+
+GitHub Gitguy268/LvW-NextCmd was pushed and fetched. The first CI run passed. The Hub dataset commit fe7bf4cdd494277c30e5ac9ec3318e002795c7ff is public. Dataset viewer reports 1,969 training and 604 test rows. Model commit 8a3b63a05b092b1c70b6083ee86e798ab6f33c06 is public. All 5 weight hashes matched the local public release, and all 11 model and 5 dataset file sizes were verified. Editing the stage dispatcher during the upload caused a shell parse error after the upload had succeeded. Changed the publishing stage to exec and reran it cleanly. The Hub confirmed no files changed.
+
+The INT8 runtime scored 44.702 / 59.106 / 85.430 on the full frozen set and returned no unsafe candidates on 500 additional adversarial prefixes or their failed-command contexts. The local adapter's input filter also passed a synthetic credential and context reset check. The private adapter and private merged GGUF are outside the upload allowlist. Docker was offline. The browser test drove the production xterm.js UI with simulated prompt signals, without rebuilding a guest.
