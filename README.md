@@ -16,7 +16,7 @@ The scratch model ranks 223 reviewed commands and returns one matching suffix. I
 
 ## Install
 
-Get the [model files](https://huggingface.co/Lucasgitguy-co/LvW-NextCmd/tree/main) and build the linked app branch. In Glyphium, place `nextcmd.gguf` in `~/.config/glyphium/models/`, restart and open zsh with the shell hook enabled. Set `nextcmd = false` to disable. In TabShell with an updated image, choose `nextcmd-int8.onnx` under Ask → Options. Uncheck NextCmd ghost text to disable. Right Arrow accepts the dim text, Escape dismisses it. Unsupported edits and competing shell suggestions can suppress completion.
+Get the [model files](https://huggingface.co/Lucasgitguy-co/LvW-NextCmd/tree/main) and build the linked app branch. In Glyphium, place `nextcmd.gguf` in `~/.config/glyphium/models/`, restart and open zsh with the shell hook enabled. Set `nextcmd = false` to disable. In TabShell with an updated image, choose `nextcmd-int8.onnx` under Ask → Options. Uncheck NextCmd ghost text to disable. Right Arrow accepts the dim text, Escape dismisses it. TabShell expects a prompt ending in a space. Unsupported edits and competing shell suggestions can suppress completion.
 
 | File | Format | Bytes | Top score agreement |
 |---|---|---:|---:|
@@ -43,9 +43,11 @@ There were 604 predictions in 34 held-out participant files. The split was froze
 | Runtime | Warm p95 | Limit | Destructive suggestions in filter tests |
 |---|---:|---:|---:|
 | Glyphium GGUF Q8_0 | 18.49 ms | <30 ms | 0/500 |
-| TabShell ONNX INT8 | 50.90 ms | <80 ms | 0/500 |
+| TabShell ONNX INT8 in Alpine VM | 179.20 ms | <80 ms | 0/500 |
 
-On an Apple M4, Glyphium measured 100 scripted edits at a zsh prompt through GPU presentation. TabShell measured 100 bursts across five prefixes to a visible DOM suffix at an animation frame in headless Chromium with simulated shell echoes. These are warm microbenchmarks. They exclude loading and do not measure a full browser VM boot or network transport. The apps restrict outputs to the reviewed list, even for destructive prefixes. The adversarial checks exercise the selection filter with varied scores. Shell aliases and local project scripts can change what an allowed command does. Inspect suggestions before running them.
+On an Apple M4, Glyphium measured 100 scripted edits at a zsh prompt through GPU presentation. TabShell measured 100 edits in headless Chromium with a running Alpine VM and the updated shell hooks. The probe alternated typing and deleting a character after `git st` and waited for the matching suffix at an animation frame. The final live run under heavy host load missed the latency gate. Median latency was 50.50 ms, and one edit had no matching suggestion within 500 ms. That miss counted as infinite latency. Earlier builds recorded 89.90 ms and 68.80 ms p95 with no misses. Load varied between runs. A separate test on the final build with simulated echoes across five prefixes measured 51.10 ms p95. These warm measurements exclude startup and network transport.
+
+The apps restrict outputs to the reviewed list, even for destructive prefixes. The adversarial checks exercise the selection filter with varied scores. Shell aliases and local project scripts can change what an allowed command does. Inspect suggestions before running them.
 
 ## Training and licences
 
@@ -67,6 +69,6 @@ uv pip install -r requirements.txt
 ./run.sh export
 ```
 
-The data stage reconstructs the frozen split and runs the frequency baseline before preparing training rows. The reviewed teacher output is included for repeatability. To repeat teacher generation, use `REGENERATE=1 ./run.sh data` with llama-server installed in a fresh checkout. Generation may vary and a changed vocabulary requires review. The bench directory contains a Glyphium timing patch and script plus a Playwright probe for TabShell served on local port 18631. Use an isolated test HOME and settings directory with an empty zshrc and the public model for native measurements.
+The data stage reconstructs the frozen split and runs the frequency baseline before preparing training rows. The reviewed teacher output is included for repeatability. To repeat teacher generation, use `REGENERATE=1 ./run.sh data` with llama-server installed in a fresh checkout. Generation may vary and a changed vocabulary requires review. The bench directory contains a Glyphium timing patch and script plus two Playwright probes for TabShell. Serve the built app with the updated Alpine image on local port 18631. From the project root with Playwright and Chromium installed, run `node bench/guest.mjs` for the live VM and `node bench/tabshell.mjs` for simulated echoes. Use an isolated test HOME and settings directory with an empty zshrc and the public model for native measurements.
 
 Optional `./run.sh private` learns only the final normalization scale from exact matches to the public vocabulary in local zsh history. Other lines break the history window. Its files stay in `~/.local/share/lvw-nextcmd/`. The merged private GGUF can be used in place of the public one in Glyphium. The publishing stage accepts only named public files.

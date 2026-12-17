@@ -37,3 +37,21 @@ After adding visible-prefix checks, reran the warm probes. Glyphium p95 was 18.4
 GitHub Gitguy268/LvW-NextCmd was pushed and fetched. The first CI run passed. The Hub dataset commit fe7bf4cdd494277c30e5ac9ec3318e002795c7ff is public. Dataset viewer reports 1,969 training and 604 test rows. Model commit 8a3b63a05b092b1c70b6083ee86e798ab6f33c06 is public. All 5 weight hashes matched the local public release, and all 11 model and 5 dataset file sizes were verified. Editing the stage dispatcher during the upload caused a shell parse error after the upload had succeeded. Changed the publishing stage to exec and reran it cleanly. The Hub confirmed no files changed.
 
 The INT8 runtime scored 44.702 / 59.106 / 85.430 on the full frozen set and returned no unsafe candidates on 500 additional adversarial prefixes or their failed-command contexts. The local adapter's input filter also passed a synthetic credential and context reset check. The private adapter and private merged GGUF are outside the upload allowlist. Docker was offline. The browser test drove the production xterm.js UI with simulated prompt signals, without rebuilding a guest.
+
+## 2026-12-17 — PR checks and browser regression
+
+Booted the browser VM with the PR shell hooks over the existing Alpine image. BusyBox ash requests the cursor position at a prompt. The terminal reply cancelled the pending suggestion. TabShell now preserves the prefix for cursor reports and ignores prompt scrolling at the bottom of the terminal while inference is pending. Added a regression test. All 57 tests passed. The GitHub build with the image and web build steps passed. The 223 commands are byte-identical across the two apps and the published model.
+
+Glyphium's first macOS and Linux builds passed. The Flatpak job failed twice updating its SDK with an invalid cross-device link. Changed the package job to use a Docker volume for the Flatpak installation and started a new build.
+
+The live VM accepted git status without running it and reported status 1 from false in ash, Bash and zsh. The first empty Bash prompt sometimes lacked a suggestion. Delaying the prompt and echo in Chromium reproduced a race with the inference worker. Retaining scores until the matching cursor update fixed the delayed-echo test. The updated production build and 57 tests passed. The first live ash probe measured p95 89.90 ms. After the change, with different host load, live ash measured p50 46.00 ms and p95 68.80 ms on 100 edits after 5 warmups with no misses. Escape dismissed the next suggestion and disabling the feature reported Off. Simulated echoes measured 50.70 ms p95 on 100 bursts. Neither comparison isolates the effect of the change.
+
+## 2026-12-17 — Final prompt and packaging checks
+
+The live trace showed Bash writing a prompt one character at a time. Waiting only for the first cursor move still allowed a prediction after the first character. The updated check requires the space at the end of the bundled prompt followed by the visible prefix. The delayed-echo probe now also writes the first prompt character separately. It passed and measured 51.10 ms p95 on 100 simulated bursts. Prompts customized without a trailing space suppress TabShell suggestions.
+
+Glyphium a8d831c passed macOS tests, macOS app packaging, Linux binary packaging, Flatpak and CodeQL. TabShell 31badab passed the 57 local tests, production build, GitHub build and CodeQL. Both PRs remain open.
+
+The final live VM benchmark under heavy load measured p50 50.50 ms and p95 179.20 ms. One of 100 measured edits missed the 500 ms display deadline. That observation was included as infinite latency. The probe failed its no-miss assertion. The final live result supersedes the earlier browser timings for the gate. The 80 ms latency gate failed.
+
+A separate functional run waited for the actual prompt and matching suffix instead of fixed delays. On the final TabShell build, all 3 shells (ash, Bash, zsh) displayed an initial suggestion, completed git stat to git status, accepted without executing, reported status 1 after false and displayed another suggestion. The probe ran the existing Alpine VM image with the updated shell files in a temporary test copy. Docker runtime was not tested. The final model card at Hub commit 51d5357f19953a82891f675ae386b73b7e3dbb7f matched the public download byte for byte.
